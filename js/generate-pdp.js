@@ -504,15 +504,15 @@ const PRODUCTS_DATA = [
 ];
 
 function generateHtml(p) {
-  const thumbsHtml = p.images.map((img, i) => `          <div class="pdp-thumb ${i === 0 ? 'active' : ''}"><img src="${img}" onerror="this.src='../product${(i % 4) + 1}.png'" alt="${p.title} ${i+1}"></div>`).join('\n');
+  const thumbsHtml = p.images.map((img, i) => `          <div class="pdp-thumb ${i === 0 ? 'active' : ''}"><img src="${img}" onerror="this.src='../assets/product${(i % 4) + 1}.png'" alt="${p.title} ${i+1}"></div>`).join('\n');
   const mainImgsHtml = p.images.map((img, i) => `          <div class="pdp-main-img-box">
             ${i === 0 ? `<span class="pdp-badge-hot">${p.badge}</span><button class="pdp-wishlist-btn" aria-label="Add to wishlist">♡</button>` : ''}
-            <img src="${img}" onerror="this.src='../product${(i % 4) + 1}.png'" alt="${p.title}">
+            <img src="${img}" onerror="this.src='../assets/product${(i % 4) + 1}.png'" alt="${p.title}">
           </div>`).join('\n');
 
   const featuresHtml = p.features.map(f => `        <div class="pdp-feature-card">
           <div class="pdp-feature-media">
-            <img src="${f.img}" onerror="this.src='../product1.png'" alt="${f.title}">
+            <img src="${f.img}" onerror="this.src='../assets/product1.png'" alt="${f.title}">
           </div>
           <div class="pdp-feature-body">
             <h3 class="pdp-feature-title">${f.title}</h3>

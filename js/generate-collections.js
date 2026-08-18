@@ -128,7 +128,7 @@ const PRODUCTS_CATALOG = [
     emi: 800,
     badge: "HOT DEAL 🔥",
     handle: "b-swish-bwild-rechargeable-bunny-vibrator",
-    img: "../product1.png"
+    img: "../assets/product1.png"
   },
   {
     title: "B Swish Bcute Classic Pearl Vibrator",
@@ -141,7 +141,7 @@ const PRODUCTS_CATALOG = [
     emi: 500,
     badge: "BEST SELLER",
     handle: "b-swish-bwild-rechargeable-bunny-vibrator",
-    img: "../product2.png"
+    img: "../assets/product2.png"
   },
   {
     title: "SCKS Premium Suction Massager",
@@ -333,7 +333,7 @@ function generateCollectionHtml(col) {
           <div class="product-card" data-handle="${p.handle}">
             <div class="product-card__media">
               <span class="product-card__badge ${p.badge && p.badge.includes('HOT') ? 'product-card__badge--hot' : 'product-card__badge--bestseller'}">${p.badge || 'BEST SELLER'}</span>
-              <img src="${p.img}" onerror="this.src='../product${(idx % 4) + 1}.png'" alt="${p.title}">
+              <img src="${p.img}" onerror="this.src='../assets/product${(idx % 4) + 1}.png'" alt="${p.title}">
               <a href="../products/${p.handle}.html" class="product-card__hover-cta">VIEW PRODUCT</a>
             </div>
             <div class="product-card__body">
@@ -388,7 +388,7 @@ function generateCollectionHtml(col) {
       <div class="collection-hero-wrap">
         <h1 class="collection-hero-title">${col.title}</h1>
         <div class="collection-hero-art">
-          <img src="${col.bannerArt}" onerror="this.src='../product1.png'" alt="${col.title}">
+          <img src="${col.bannerArt}" onerror="this.src='../assets/product1.png'" alt="${col.title}">
         </div>
       </div>
     </section>
@@ -396,35 +396,35 @@ function generateCollectionHtml(col) {
     <!-- SECTION 2: 8 Sub-collection Navigation Cards (2x4 Grid) -->
     <div class="collection-pills-grid">
       <a href="vibrators.html" class="collection-pill-card">
-        <img src="../product1.png" alt="Vibrators" class="collection-pill-thumb">
+        <img src="../assets/product1.png" alt="Vibrators" class="collection-pill-thumb">
         <span class="collection-pill-name">Vibrators</span>
       </a>
       <a href="masturbators.html" class="collection-pill-card">
-        <img src="../product2.png" alt="Masturbators" class="collection-pill-thumb">
+        <img src="../assets/product2.png" alt="Masturbators" class="collection-pill-thumb">
         <span class="collection-pill-name">Masturbators</span>
       </a>
       <a href="anal-toys.html" class="collection-pill-card">
-        <img src="../product3.png" alt="Anal Toys" class="collection-pill-thumb">
+        <img src="../assets/product3.png" alt="Anal Toys" class="collection-pill-thumb">
         <span class="collection-pill-name">Anal Toys</span>
       </a>
       <a href="vibrators.html" class="collection-pill-card">
-        <img src="../product4.png" alt="For Couples" class="collection-pill-thumb">
+        <img src="../assets/product4.png" alt="For Couples" class="collection-pill-thumb">
         <span class="collection-pill-name">For Couples</span>
       </a>
       <a href="bondage-kits.html" class="collection-pill-card">
-        <img src="../product1.png" alt="BDSM" class="collection-pill-thumb">
+        <img src="../assets/product1.png" alt="BDSM" class="collection-pill-thumb">
         <span class="collection-pill-name">BDSM</span>
       </a>
       <a href="vibrators.html" class="collection-pill-card">
-        <img src="../product2.png" alt="Lingerie" class="collection-pill-thumb">
+        <img src="../assets/product2.png" alt="Lingerie" class="collection-pill-thumb">
         <span class="collection-pill-name">Lingerie</span>
       </a>
       <a href="sale.html" class="collection-pill-card">
-        <img src="../product3.png" alt="Essentials" class="collection-pill-thumb">
+        <img src="../assets/product3.png" alt="Essentials" class="collection-pill-thumb">
         <span class="collection-pill-name">Essentials</span>
       </a>
       <a href="sale.html" class="collection-pill-card">
-        <img src="../product4.png" alt="Games" class="collection-pill-thumb">
+        <img src="../assets/product4.png" alt="Games" class="collection-pill-thumb">
         <span class="collection-pill-name">Games</span>
       </a>
     </div>

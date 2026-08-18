@@ -41,10 +41,11 @@
       function onErr() {
         img.removeEventListener("error", onErr);
         var fallback = localFallbacks[(fallbackIdx++) % localFallbacks.length];
-        img.src = (prefix || "") + fallback;
+        img.src = fallback;
       }
       img.addEventListener("error", onErr);
       img.src = real;
+      img.removeAttribute("data-real");
     });
   }
 

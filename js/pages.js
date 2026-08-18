@@ -43,15 +43,15 @@
         var off = Math.round((1 - p.price / p.compareAt) * 100);
         var isHot = (p.badge || "").toLowerCase().indexOf("hot") !== -1;
         var badgeClass = isHot ? "product-card__badge--hot" : "product-card__badge--bestseller";
-        var imgSrc = p.img
-          ? p.img
-          : svgPlaceholder(p.title.substring(0, 30), p.from || "#3a0d24", p.to || "#EA1969");
+        var imgSrc = (p.img && typeof p.img === 'object')
+          ? p.img.real
+          : (p.img || "../assets/product1.png");
         var slug = p.handle || p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
         return (
           '<a href="../products/' + slug + '.html" class="product-card">' +
           '<div class="product-card__media">' +
-          '<img src="' + imgSrc + '" alt="' + p.title + '">' +
+          '<img src="' + imgSrc + '" onerror="this.src=\'../assets/product1.png\'" alt="' + p.title + '">' +
           (p.badge ? '<span class="product-card__badge ' + badgeClass + '">' + p.badge + "</span>" : "") +
           '<span class="product-card__hover-cta">VIEW PRODUCT</span>' +
           "</div>" +
