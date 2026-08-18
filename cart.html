@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | IMbesharam.com</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EA1969'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@800;900&family=Oswald:wght@700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-partial-depth="1">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-width">
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">›</span>
+        <span class="current">Cart</span>
+      </nav>
+
+      <!-- Cart steps -->
+      <div class="cart-steps">
+        <div class="cart-steps__step active"><span class="num">1</span> Cart</div>
+        <span class="cart-steps__sep">›</span>
+        <div class="cart-steps__step"><span class="num">2</span> Information</div>
+        <span class="cart-steps__sep">›</span>
+        <div class="cart-steps__step"><span class="num">3</span> Shipping</div>
+        <span class="cart-steps__sep">›</span>
+        <div class="cart-steps__step"><span class="num">4</span> Payment</div>
+      </div>
+
+      <!-- Gift wrap bar -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text-dim);">
+        <span style="font-size:18px;">🎁</span>
+        <span>For <strong style="color:var(--accent);">₹499.00</strong> we can wrap the products in this order.</span>
+        <button style="margin-left:auto;padding:5px 12px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--text-dim);font-size:12px;cursor:pointer;">Add wrap</button>
+      </div>
+
+      <!-- Delivery instructions -->
+      <div style="margin-bottom:20px;">
+        <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;">
+          <summary style="padding:12px 20px;font-size:13px;color:var(--text-dim);cursor:pointer;">Add order/delivery instructions</summary>
+          <div style="padding:0 20px 16px;">
+            <textarea placeholder="e.g., leave at door, ring bell..." style="width:100%;min-height:60px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;resize:vertical;"></textarea>
+          </div>
+        </details>
+      </div>
+
+      <div class="cart-content">
+        <!-- Left: Items / Empty state -->
+        <div class="cart-items">
+          <div class="cart-empty" id="cartEmpty">
+            <div class="cart-empty__icon">🛒</div>
+            <div class="cart-empty__text">Your cart is empty</div>
+            <div class="cart-empty__sub">Add something to your cart and get started!</div>
+            <a href="collections/vibrators.html" class="btn btn--primary" style="margin-top:12px;">Continue Shopping</a>
+          </div>
+          <div id="cartItems" style="display:none;"></div>
+        </div>
+
+        <!-- Right: Summary -->
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="cart-summary__row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">₹0.00</span>
+          </div>
+          <div class="cart-summary__row">
+            <span>Shipping</span>
+            <span style="color:var(--accent);">FREE</span>
+          </div>
+          <div class="cart-summary__row total">
+            <span>Total</span>
+            <span id="cartTotal">₹0.00</span>
+          </div>
+          <div class="cart-summary__note">
+            Price includes custom duties & local taxes
+          </div>
+          <button class="btn btn--primary" id="checkoutBtn">SECURE CHECKOUT</button>
+          <div class="cart-summary__secure">🔒 SECURE PAYMENT PAGE</div>
+
+          <!-- Trust -->
+          <div class="cart-summary__trust">
+            <span>💰 COD available</span>
+            <span>🛡️ Money Back</span>
+            <span>📦 Self Pickup</span>
+            <span>↩️ 7 Days Return</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offers section -->
+      <section class="cart-offers" style="max-width:600px;margin:30px auto 40px;">
+        <h3>🎯 Try These Offers!!</h3>
+        <div class="cart-offer-item">
+          <span class="cart-offer-badge">OFFER</span>
+          <span class="cart-offer-text">₹1000 off ₹5000+ order, use code: </span>
+          <span class="cart-offer-code" data-code="happy10" onclick="navigator.clipboard&&navigator.clipboard.writeText('happy10')">happy10</span>
+        </div>
+        <div class="cart-offer-item">
+          <span class="cart-offer-badge">OFFER</span>
+          <span class="cart-offer-text">₹500 off ₹3000+ order, use code: </span>
+          <span class="cart-offer-code" data-code="happy5" onclick="navigator.clipboard&&navigator.clipboard.writeText('happy5')">happy5</span>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <a href="pages/coupons.html" style="font-size:12px;color:var(--accent);text-decoration:underline;">View all coupons →</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      /* Cart offer code copy */
+      document.querySelectorAll(".cart-offer-code").forEach(function (el) {
+        el.style.cursor = "pointer";
+        el.addEventListener("click", function () {
+          var code = el.getAttribute("data-code");
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(code);
+            el.style.background = "rgba(234,25,105,0.25)";
+            setTimeout(function () { el.style.background = ""; }, 800);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

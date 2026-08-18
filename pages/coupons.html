@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupons &amp; Discount Codes | IMbesharam.com</title>
+  <meta name="description" content="Official IMbesharam coupon codes and special pricing. We follow ethical pricing — the price you see is the BEST price already.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EA1969'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@800;900&family=Oswald:wght@700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-partial-depth="2">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-width">
+      <div class="info-hero">
+        <h1>Coupons &amp; Discount Codes</h1>
+      </div>
+
+      <section class="info-section" style="max-width:700px;margin:0 auto;">
+        <p style="text-align:center;"><strong>Yes</strong> — We have Discount Codes &amp; Special Pricing on IMbesharam.com</p>
+        <p style="text-align:center;"><strong>No</strong> — We DO NOT inflate our pricing or promote 'discount shopping'</p>
+        <p>We follow the ethical pricing model similar to MOST reputed brands like Apple, Samsung and Tesla, so the price you see on our website is the BEST price already.</p>
+        <p>We price our products extremely competitive so when you add up import duties, taxes and fees, brokerage charges &amp; international shipping charges, our rates are actually 10~25% lesser than any other legit store selling original products like us.</p>
+        <p>On this page, you will find the <strong>ONLY LEGITIMATE and ACTIVE Discount codes</strong> for IMbesharam.com.</p>
+      </section>
+
+      <div class="coupon-grid" id="couponGrid"></div>
+
+      <!-- Best deals -->
+      <section class="section" style="padding-top:20px;">
+        <h2 class="ghost-title">Best Deals On Hand</h2>
+        <div class="product-grid" id="dealsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/collections-data.js"></script>
+  <script src="../js/pages.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      /* Render coupons */
+      if (typeof COUPONS !== "undefined") {
+        var grid = document.getElementById("couponGrid");
+        grid.innerHTML = COUPONS.map(function (c) {
+          return '<div class="coupon-card">' +
+            '<div class="coupon-card__amount">' + c.amount + '</div>' +
+            '<div class="coupon-card__desc">' + c.description + '</div>' +
+            '<div class="coupon-card__code" data-code="' + c.code + '">' + c.code +
+            ' <span class="coupon-card__copy">Click to copy</span></div>' +
+            '<div class="coupon-card__expires">Expires on ' + c.expires + '</div>' +
+          '</div>';
+        }).join("");
+      }
+      /* Render best deals from best sellers */
+      if (typeof BEST_SELLERS !== "undefined" && typeof renderCollectionGrid === "function") {
+        var deals = BEST_SELLERS.slice(0, 8).map(function (p) {
+          return {
+            title: p.title, vendor: p.vendor, reviews: p.reviews, rating: p.rating || 5.0,
+            price: p.price, compareAt: p.compareAt, badge: p.badge || null,
+            handle: p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+            img: p.img.real, from: p.img.from, to: p.img.to
+          };
+        });
+        renderCollectionGrid("dealsGrid", deals);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews | IMbesharam.com - 4.7/5 Stars</title>
+  <meta name="description" content="Read 110,000+ real verified customer reviews on IMbesharam. Rated 4.7 out of 5. India's most trusted adult superstore.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EA1969'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@800;900&family=Oswald:wght@700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-partial-depth="2">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-width">
+      <div class="info-hero">
+        <h1>Customer <em>Reviews</em></h1>
+      </div>
+
+      <!-- Rating Summary -->
+      <div class="rating-summary">
+        <div class="rating-summary__score">4.7</div>
+        <div class="rating-summary__stars">★★★★★</div>
+        <div class="rating-summary__count">Based on 110,000+ reviews | 705 on Trustpilot</div>
+      </div>
+
+      <!-- Trustpilot bar -->
+      <div style="text-align:center;margin-bottom:30px;">
+        <div style="display:inline-flex;align-items:center;gap:10px;padding:12px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;">
+          <span style="font-weight:700;font-size:14px;">★ Trustpilot</span>
+          <span style="color:var(--accent);letter-spacing:2px;">★★★★★</span>
+          <span style="font-size:13px;color:var(--text-dim);">TrustScore 4.7 | 705 reviews</span>
+        </div>
+      </div>
+
+      <!-- Review cards -->
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <!-- Write a review CTA -->
+      <section class="info-section" style="text-align:center;padding-top:30px;">
+        <h2>Write a Review</h2>
+        <p>Love your purchase? Share your experience and help others make the right choice!</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+          <a href="https://in.imbesharam.com/pages/customer-reviews" class="btn btn--primary" target="_blank">Write Online Review</a>
+          <a href="https://wa.me/912248931870" class="btn btn--ghost" target="_blank">WhatsApp Feedback</a>
+        </div>
+        <p style="font-size:12px;color:var(--text-faint);margin-top:12px;">Get ₹500 for audio feedback and ₹1000 for video feedback!</p>
+      </section>
+
+      <!-- More reviews from homepage -->
+      <section class="section">
+        <h2 class="ghost-title">What Our Customers Say</h2>
+        <div class="reviews-grid" id="extraReviews"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/pages.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof REVIEWS === "undefined") return;
+
+      function renderReviewCards(container, reviews) {
+        container.innerHTML = reviews.map(function (r) {
+          return '<div class="review-card-full">' +
+            '<div class="review-card-full__stars">★★★★★</div>' +
+            '<p class="review-card-full__text">"' + r.text + '"</p>' +
+            '<div class="review-card-full__author">by ' + r.author + '</div>' +
+            '<div class="review-card-full__verified">' + r.verified + ' · Rated 4.7/5 · 702 reviews</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      renderReviewCards(document.getElementById("reviewsGrid"), REVIEWS);
+
+      /* Extra reviews from homepage BEST_SELLERS carousel data */
+      var extra = [
+        { text: "Absolutely awesome customer service which helped me a lot with all their patience, knowledge... kind people, awesome platform!", author: "Ajay S", verified: "Verified Buyer" },
+        { text: "IMbesharam best website in India to buy full-size Sex Dolls. Excellent condition &amp; on time delivery. Amazing quality, realism, &amp; functionality.", author: "Akash A", verified: "Verified Buyer" },
+        { text: "I read great reviews about Satisfyer Pro 2 and finally decided to order it from IMBesharam as it was suggested as one of the most trusted brands.", author: "Ishaan K", verified: "Verified Buyer" },
+        { text: "Bought Sauce Men Masturbator—perfect first adult toy with mind-boggling texture. Free EMI lets everyone afford premium sex toys without paying full amount upfront.", author: "Mukesh M", verified: "Verified Buyer" },
+        { text: "Honestly, there is no other toy store like Imbesharam. Website has variety of collections which all gender friendly products.", author: "Prajwal P", verified: "Verified Buyer" },
+        { text: "My sincere appreciation for the excellent customer service. They were patient, and ensured that I was clearly explained every step.", author: "Rohit C", verified: "Verified Buyer" },
+      ];
+      renderReviewCards(document.getElementById("extraReviews"), extra);
+    });
+  </script>
+</body>
+</html>

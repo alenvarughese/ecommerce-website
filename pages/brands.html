@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Brands | IMbesharam.com - 120+ Premium Brands</title>
+  <meta name="description" content="Shop from 120+ premium international &amp; Indian brands at IMbesharam. Lovense, Fleshlight, LELO, Satisfyer, B Swish, Fifty Shades of Grey, Kiiroo and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EA1969'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@800;900&family=Oswald:wght@700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-partial-depth="2">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-width">
+      <div class="info-hero">
+        <h1>Our <em>120+</em> Premium Brands</h1>
+        <p>We source products directly from the world's best adult brands. Authentic, warrantied, and delivered to your door.</p>
+      </div>
+
+      <div class="brand-grid" id="brandGrid"></div>
+
+      <section class="seo-block" style="text-align:center;padding-top:20px;">
+        <p>At IMbesharam, we partner only with premium, trusted brands that meet our strict quality standards. Every product is sourced directly from the manufacturer or authorized distributor, ensuring 100% authenticity and full manufacturer warranty. Whether you're looking for the latest smart toys from Lovense, the legendary Fleshlight range, luxury LELO products, or fun and affordable options from B Swish and Good Vibes - we've got you covered.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/collections-data.js"></script>
+  <script src="../js/pages.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof BRANDS === "undefined") return;
+      var grid = document.getElementById("brandGrid");
+      grid.innerHTML = BRANDS.map(function (b) {
+        if (b.logo) {
+          return '<a href="https://in.imbesharam.com/collections/' + b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '" class="brand-tile" target="_blank"><img src="' + b.logo + '" alt="' + b.name + '"></a>';
+        } else {
+          return '<a href="https://in.imbesharam.com/collections/' + b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '" class="brand-tile" target="_blank" style="justify-content:center;font:700 14px/1.3 Quicksand,sans-serif;color:var(--text-dim);">' + b.name + '</a>';
+        }
+      }).join("");
+    });
+  </script>
+</body>
+</html>
